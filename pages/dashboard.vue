@@ -88,7 +88,8 @@
 <script setup lang="ts">
 import { GoalNotificationArea } from "#components";
 import { DashboardEffectContext } from "#imports";
-import NullGoalIcon from "~/assets/null-goal-icon.png";
+const NullGoalIcon =
+    "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
 import {
     getBaseImage,
     SpriteParticle,
@@ -370,101 +371,20 @@ watch(
 // help dialog
 const helpDialog = ref(false);
 
-// backgrounds
-import bgDesertFestival from "~/assets/backgrounds/desert-festival.png";
-import bgEggFestival from "~/assets/backgrounds/egg-festival.png";
-import bgFair from "~/assets/backgrounds/fair.png";
-import bgFestivalOfIce from "~/assets/backgrounds/festival-of-ice.png";
-import bgFlowerDance from "~/assets/backgrounds/flower-dance.png";
-import bgLuau from "~/assets/backgrounds/luau.png";
-import bgMoonlightJellies from "~/assets/backgrounds/moonlight-jellies.png";
-import bgNightMarket from "~/assets/backgrounds/night-market.png";
-import bgSpiritsEve from "~/assets/backgrounds/spirits-eve.png";
-import bgSquidFestButBetter from "~/assets/backgrounds/squidfest-but-better.png";
-import bgSquidFest from "~/assets/backgrounds/squidfest.png";
-import bgTroutDerby from "~/assets/backgrounds/trout-derby.png";
-import bgWinterStar from "~/assets/backgrounds/winter-star.png";
-
-import bgSummit from "~/assets/backgrounds/summit.png";
-
-const backgroundSequences = {
-    light: [bgEggFestival, bgFlowerDance, bgLuau, bgFair, bgFestivalOfIce, bgWinterStar, bgSummit],
-    // prettier-ignore
-    dark: [bgDesertFestival, bgTroutDerby, bgMoonlightJellies, bgSpiritsEve, Math.random() < 0.1 ? bgSquidFestButBetter : bgSquidFest, bgNightMarket, bgSummit],
-    // prettier-ignore
-    light_1_5: [bgEggFestival, bgFlowerDance, bgLuau, bgFair, bgFestivalOfIce, bgWinterStar, bgSummit],
-    dark_1_5: [bgMoonlightJellies, bgSpiritsEve, bgNightMarket, bgSummit],
-};
-
-const usedSequence = computed(() => {
-    const theme = settings.theme;
-    const isLegacyTemplate = ["standard", "hardcore"].includes(store.currentTemplateName);
-    if (theme == "dark") {
-        if (isLegacyTemplate) {
-            return backgroundSequences.dark_1_5;
-        } else {
-            return backgroundSequences.dark;
-        }
-    } else {
-        if (isLegacyTemplate) {
-            return backgroundSequences.light_1_5;
-        } else {
-            return backgroundSequences.light;
-        }
-    }
-});
-
-const currentIndex = computed(() =>
-    Math.floor(completionPercent.value * (usedSequence.value.length - 1)),
-);
-
-const currentBackground = ref(usedSequence.value[currentIndex.value]);
+// backgrounds (Stardew textures removed; use neutral gradient)
 const nextBackground = ref<string | null>(null);
 
-watch([currentIndex, usedSequence], () => {
-    if (nextBackground.value == null) {
-        nextBackground.value = usedSequence.value[currentIndex.value]!;
-    } else {
-        // failsafe: to not break future transitions, cancel everything
-        currentBackground.value = usedSequence.value[currentIndex.value]!;
-        nextBackground.value = null;
-    }
-});
-
-// predictively cache the images that will be shown next
-const nextPrevImageCache = {
-    prev: null as HTMLImageElement | null,
-    next: null as HTMLImageElement | null,
-};
-watch(
-    [currentIndex, usedSequence],
-    () => {
-        if (currentIndex.value > 0) {
-            nextPrevImageCache.prev = new Image();
-            nextPrevImageCache.prev.src = usedSequence.value[currentIndex.value - 1]!;
-        }
-
-        if (currentIndex.value < usedSequence.value.length - 1) {
-            nextPrevImageCache.next = new Image();
-            nextPrevImageCache.next.src = usedSequence.value[currentIndex.value + 1]!;
-        }
-    },
-    { immediate: true },
-);
-
 function endBackgroundTransition(ev: TransitionEvent) {
-    // skip handling for any nested elements
     if (!(ev.target instanceof HTMLElement) || ev.target.id != "dashboard") {
         return;
     }
-    currentBackground.value = nextBackground.value ?? usedSequence.value[currentIndex.value];
     nextBackground.value = null;
 }
 
-const currentBackgroundCSS = computed(() => `url("${currentBackground.value}")`);
-const nextBackgroundCSS = computed(() =>
-    nextBackground.value ? `url("${nextBackground.value}")` : undefined,
+const currentBackgroundCSS = computed(() =>
+    "linear-gradient(180deg, #1b2430 0%, #111827 100%)",
 );
+const nextBackgroundCSS = computed(() => undefined);
 </script>
 
 <style scoped lang="scss">

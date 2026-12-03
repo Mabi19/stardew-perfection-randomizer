@@ -1,7 +1,7 @@
 <template>
     <main>
         <div class="icon-frame">
-            <img src="~/assets/null-goal-icon.png" ref="goalIcon" />
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" ref="goalIcon" />
         </div>
         <div class="goal-name-wrapper">
             <div class="goal-name-background">
@@ -69,22 +69,14 @@ main {
     visibility: hidden;
 }
 
-@font-face {
-    font-family: "Stardew Valley";
-    src: url("~/assets/stream-overlay/stardew-item-font.ttf");
-}
+/* Stardew font removed */
 
 .icon-frame {
-    border-image-slice: 16 16 16 16;
-    border-image-width: 16px 16px 16px 16px;
-    border-image-outset: 0px 0px 0px 0px;
-    border-image-repeat: stretch stretch;
-    border-image-source: url("~/assets/stream-overlay/icon-box.png");
-
+    border: 4px solid #8b8b8b;
+    background: #2b2b2b;
     width: 96px;
     height: 96px;
     padding: 16px;
-
     display: grid;
     place-items: center;
 
@@ -93,50 +85,34 @@ main {
         height: 64px;
         padding: 2px;
         object-fit: contain;
-
-        background-color: #ffd284;
+        background-color: #3a3a3a;
     }
 }
 
 .goal-name-wrapper {
-    border-image-slice: 28 24 28 8;
-    border-image-width: 28px 24px 28px 12px;
-    border-image-outset: 0px 0px 0px 0px;
-    border-image-repeat: repeat repeat;
-    border-image-source: url("~/assets/stream-overlay/goal-name-box.png");
-
-    padding: 24px 24px 24px 4px;
-
+    border: 4px solid #8b8b8b;
+    background: #2b2b2b;
+    padding: 16px 24px;
     min-width: 250px;
     height: 88px;
-
     display: grid;
     place-items: center;
 }
 
 .goal-name-background {
-    background-color: #ffd284;
+    background-color: #3a3a3a;
     width: 100%;
     height: 100%;
-
     display: grid;
     place-items: center;
 }
 
 #goal-name {
-    font-family: "Stardew Valley";
-    font-size: 26px;
+    font-family: sans-serif;
+    font-size: 24px;
     text-align: center;
-    text-shadow:
-        #eb9b55 -2px 2px 1px,
-        #dd9454 -1px 1px 0px,
-        #be7e4c -0.5px -0.5px 1px;
-
+    color: #f0f0f0;
     padding: 0 4px;
-
-    position: relative;
-    top: 5px;
-
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;

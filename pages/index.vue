@@ -1,44 +1,12 @@
 <template>
     <p>
-        The Randomizer is a Stardew Valley challenge, originally created by
-        <NuxtLink to="https://www.youtube.com/@ArgonMatrix">ArgonMatrix</NuxtLink>, where the goal
-        is to complete Perfection - one goal at a time, in a randomly decided order!
+        The Hypixel Skyblock Randomizer is a challenge where you work toward Max Skyblock XP one
+        goal at a time, in a randomly decided order.
     </p>
     <p>
-        There are two rulesets: Standard and Hardcore. In both rulesets, you must adhere to the
-        order the Randomizer gives you (that is, not do goals out of order).
-        <NuxtLink
-            to="https://docs.google.com/document/d/1eu1PWh9xQ46SOiqoCPrO1E9AzS56V-u0KHSYXiY568s"
-        >
-            You can find the rules described in more detail here.
-        </NuxtLink>
+        This fork is being adapted from the Hypixel Skyblock Randomizer. Rulesets, goal lists,
+        and Skyblock-specific progression are still being configured.
     </p>
-    <table class="comparison">
-        <thead>
-            <tr>
-                <th>Standard Mode</th>
-                <th>Hardcore Mode</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>A more casual experience</td>
-                <td>Requires extensive game knowledge</td>
-            </tr>
-            <tr>
-                <td>Minimizes excessive grinds</td>
-                <td>Will take a very long time</td>
-            </tr>
-            <tr>
-                <td>Strictly Perfection (521 total goals)</td>
-                <td>Perfection + extra tasks (627 total goals)</td>
-            </tr>
-            <tr>
-                <td>Gain skill levels and upgrade your tools freely</td>
-                <td>Gaining skills and upgrading tools is restricted by goals</td>
-            </tr>
-        </tbody>
-    </table>
 
     <p>Ready to take the challenge?</p>
 

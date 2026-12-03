@@ -1,8 +1,8 @@
 <template>
     <div class="layout">
         <NavBar>
-            <img class="app-logo" src="~/assets/logo.webp" alt="Randomizer logo" />
-            <span class="app-name small-hide">Stardew Perfection Randomizer</span>
+            <span class="app-logo material-icons">extension</span>
+            <span class="app-name small-hide">Hypixel Skyblock Randomizer</span>
             <div class="divider tiny-hide"></div>
             <NuxtLink to="/dashboard"
                 ><span class="material-icons">flag</span

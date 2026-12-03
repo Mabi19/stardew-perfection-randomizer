@@ -1,4 +1,3 @@
-import spriteImage from "~/assets/objects.png";
 import { BaseEffectContext, Particle } from "./BaseContext";
 
 let baseImage: HTMLImageElement | undefined = undefined;
@@ -6,20 +5,18 @@ let baseImage: HTMLImageElement | undefined = undefined;
 export function getBaseImage() {
     if (!baseImage) {
         baseImage = new Image();
-        baseImage.src = spriteImage;
+        // Stardew sprite sheet removed; keep a transparent placeholder.
+        baseImage.src =
+            "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==";
     }
     return baseImage;
 }
 
 export interface SpriteParticleSettings<T = {}> {
-    // (0, 0) - tl corner, (1, 1) - br corner
     x: number;
     y: number;
-
-    // point on image that (x, y) refers to
     originX: number;
     originY: number;
-
     imageX: number;
     imageY: number;
     imageWidth: number;
@@ -27,7 +24,6 @@ export interface SpriteParticleSettings<T = {}> {
     scale: number;
     animFrames: number;
     frameInterval: number;
-
     storage: T;
     processFunc: (
         self: SpriteParticle<T>,
@@ -39,10 +35,8 @@ export interface SpriteParticleSettings<T = {}> {
 export class SpriteParticle<T = {}> extends Particle {
     x: number;
     y: number;
-
     originX: number;
     originY: number;
-
     imageX: number;
     imageY: number;
     imageWidth: number;
@@ -50,7 +44,6 @@ export class SpriteParticle<T = {}> extends Particle {
     scale: number;
     animFrames: number;
     frameInterval: number;
-
     storage: T;
     processFunc: (
         self: SpriteParticle<T>,
@@ -73,7 +66,6 @@ export class SpriteParticle<T = {}> extends Particle {
         this.animFrames = settings.animFrames;
         this.frameInterval = settings.frameInterval;
         this.processFunc = settings.processFunc;
-
         this.storage = settings.storage;
         this.age = 0;
     }
@@ -88,17 +80,7 @@ export class SpriteParticle<T = {}> extends Particle {
     }
 
     draw(context: BaseEffectContext) {
-        context.draw.imageSmoothingEnabled = false;
-        context.draw.drawImage(
-            getBaseImage(),
-            this.imageX + this.getCurrentFrame() * this.imageWidth,
-            this.imageY,
-            this.imageWidth,
-            this.imageHeight,
-            Math.round(this.x * context.sizeInfo.width - this.originX * this.scale),
-            Math.round(this.y * context.sizeInfo.height - this.originY * this.scale),
-            this.imageWidth * this.scale,
-            this.imageHeight * this.scale,
-        );
+        // Stardew textures removed; no-op draw.
+        void context;
     }
 }

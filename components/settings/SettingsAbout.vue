@@ -1,12 +1,14 @@
 <template>
     <p>
-        This web app is based on the spreadsheet version of the randomizer made by
-        <NuxtLink to="https://www.youtube.com/@ArgonMatrix">ArgonMatrix</NuxtLink>.
+        This app is being adapted into a Hypixel Skyblock randomizer challenge.
     </p>
     <p>
-        You can find the
-        <NuxtLink to="https://github.com/Mabi19/stardew-perfection-randomizer"
-            >source code for this app on GitHub</NuxtLink
+        Forked from
+        <NuxtLink to="https://github.com/Mabi19/hypixel-skyblock-randomizer"
+            >Mabi19/hypixel-skyblock-randomizer</NuxtLink
+        >. Source for this fork:
+        <NuxtLink to="https://github.com/baileyitp/Hypixel-Skyblock-Randomizer"
+            >baileyitp/Hypixel-Skyblock-Randomizer</NuxtLink
         >.
     </p>
     <h3>Version</h3>

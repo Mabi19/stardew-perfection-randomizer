@@ -24,7 +24,7 @@ export default defineNuxtConfig({
         },
     },
     app: {
-        baseURL: "/stardew-perfection-randomizer/",
+        baseURL: "/Hypixel-Skyblock-Randomizer/",
         head: {
             link: [
                 { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -41,10 +41,6 @@ export default defineNuxtConfig({
                     href: "https://fonts.googleapis.com/icon?family=Material+Icons",
                     rel: "stylesheet",
                 },
-                {
-                    href: "/stardew-perfection-randomizer/icon.png",
-                    rel: "icon",
-                },
             ],
             meta: [
                 { name: "theme-color", content: "#663399" },
@@ -55,26 +51,22 @@ export default defineNuxtConfig({
                 {
                     name: "description",
                     content:
-                        "A Stardew Valley challenge about achieving Perfection one step at a time",
+                        "A Hypixel Skyblock challenge about achieving Max Skyblock XP one step at a time",
                 },
                 // Open Graph metedata
                 {
                     property: "og:title",
                     // TODO: figure out how to do this with the dynamic title
-                    content: "Stardew Perfection Randomizer",
+                    content: "Hypixel Skyblock Randomizer",
                 },
                 {
                     property: "og:description",
                     content:
-                        "A Stardew Valley challenge about achieving Perfection one step at a time",
+                        "A Hypixel Skyblock challenge about achieving Max Skyblock XP one step at a time",
                 },
                 {
                     property: "og:type",
                     content: "website",
-                },
-                {
-                    property: "og:image",
-                    content: "/stardew-perfection-randomizer/icon.png",
                 },
             ],
             htmlAttrs: {
@@ -87,37 +79,12 @@ export default defineNuxtConfig({
     pwa: {
         registerType: "autoUpdate",
         manifest: {
-            name: "Stardew Perfection Randomizer",
-            short_name: "SDVPR",
-            id: "stardew-perfection-randomizer",
-            description: "A Stardew Valley challenge about achieving Perfection one step at a time",
+            name: "Hypixel Skyblock Randomizer",
+            short_name: "HSBR",
+            id: "hypixel-skyblock-randomizer",
+            description: "A Hypixel Skyblock challenge about achieving Max Skyblock XP one step at a time",
             theme_color: "#663399",
-            icons: [
-                {
-                    src: "/stardew-perfection-randomizer/icon.png",
-                    sizes: "256x256",
-                    type: "image/png",
-                    purpose: "any",
-                },
-                {
-                    src: "/stardew-perfection-randomizer/icon-2x.png",
-                    sizes: "512x512",
-                    type: "image/png",
-                    purpose: "any",
-                },
-                {
-                    src: "/stardew-perfection-randomizer/icon-4x.png",
-                    sizes: "1024x1024",
-                    type: "image/png",
-                    purpose: "any",
-                },
-                {
-                    src: "/stardew-perfection-randomizer/icon-maskable.png",
-                    sizes: "512x512",
-                    type: "image/png",
-                    purpose: "maskable",
-                },
-            ],
+            icons: [],
         },
     },
 });

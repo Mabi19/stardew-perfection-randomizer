@@ -1,13 +1,9 @@
-# Stardew Valley Perfection Randomizer
+# Hypixel Skyblock Randomizer
 
-The Randomizer is a Stardew Valley challenge, originally created by
-[ArgonMatrix]("https://www.youtube.com/@ArgonMatrix"), where the goal
-is to complete Perfection - one goal at a time, in a randomly decided order!
+A Hypixel Skyblock challenge about achieving Max Skyblock XP one step at a time, in a randomly decided order.
 
-The original version was made in Google Docs as a spreadsheet,
-but I wanted there to be a more accessible, more performant,
-better looking version, so I made this.
+Forked from [Mabi19/hypixel-skyblock-randomizer](https://github.com/Mabi19/hypixel-skyblock-randomizer).
 
-If you're interested in starting a Randomizer challenge,
-you can use the version of the app
-[published here](https://mabi.land/stardew-perfection-randomizer/).
+## Status
+
+This repo is being reworked from Stardew Valley Perfection Randomizer into a Hypixel Skyblock randomizer. Game data, skills, branding, and templates still need Skyblock-specific updates.

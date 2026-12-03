@@ -2,6 +2,7 @@ import hardcoreTemplate from "~/templates/hardcore.json?url";
 import standardTemplate from "~/templates/standard.json?url";
 import hardcoreTemplate1_6 from "~/templates/hardcore_1_6.json?url";
 import standardTemplate1_6 from "~/templates/standard_1_6.json?url";
+import skyblockTemplate from "~/templates/skyblock.json?url";
 
 export interface SinglePrerequisite {
     goal: string;
@@ -32,6 +33,7 @@ export interface Template {
 }
 
 const templateURLs = {
+    skyblock: skyblockTemplate,
     standard: standardTemplate,
     hardcore: hardcoreTemplate,
     standard_1_6: standardTemplate1_6,
@@ -42,14 +44,16 @@ export type PredefinedTemplateID = keyof typeof templateURLs;
 export type TemplateID = PredefinedTemplateID | "custom";
 
 export const templateNames: Record<TemplateID, string> = {
-    standard: "Standard (1.5)",
-    hardcore: "Hardcore (1.5)",
-    standard_1_6: "Standard",
-    hardcore_1_6: "Hardcore",
+    skyblock: "SkyBlock",
+    standard: "Standard (Legacy Stardew 1.5)",
+    hardcore: "Hardcore (Legacy Stardew 1.5)",
+    standard_1_6: "Standard (Legacy Stardew 1.6)",
+    hardcore_1_6: "Hardcore (Legacy Stardew 1.6)",
     custom: "Custom",
 };
 
 export const templateRulesets: Record<PredefinedTemplateID, "hardcore" | "standard"> = {
+    skyblock: "standard",
     standard: "standard",
     hardcore: "hardcore",
     standard_1_6: "standard",

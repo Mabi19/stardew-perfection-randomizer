@@ -15,8 +15,8 @@ const settings = useSettingsStore();
 useHead({
     titleTemplate: (titleChunk) => {
         return titleChunk
-            ? `${titleChunk} - Stardew Perfection Randomizer`
-            : "Stardew Perfection Randomizer";
+            ? `${titleChunk} - Hypixel Skyblock Randomizer`
+            : "Hypixel Skyblock Randomizer";
     },
     bodyAttrs: {
         class: {

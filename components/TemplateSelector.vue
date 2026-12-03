@@ -1,9 +1,10 @@
 <template>
     <select id="template" v-model="templateID" autofocus>
-        <option value="standard_1_6">Standard Mode</option>
-        <option value="hardcore_1_6">Hardcore Mode</option>
-        <option value="standard">Standard Mode (1.5)</option>
-        <option value="hardcore">Hardcore Mode (1.5)</option>
+        <option value="skyblock">Hypixel Skyblock (Starter)</option>
+        <option value="standard_1_6">Standard Mode (Legacy Stardew 1.6)</option>
+        <option value="hardcore_1_6">Hardcore Mode (Legacy Stardew 1.6)</option>
+        <option value="standard">Standard Mode (Legacy Stardew 1.5)</option>
+        <option value="hardcore">Hardcore Mode (Legacy Stardew 1.5)</option>
         <option value="url" disabled>Use template from URL</option>
         <option value="custom" v-if="customTemplate != null">Custom</option>
     </select>

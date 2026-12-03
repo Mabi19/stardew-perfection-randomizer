@@ -52,7 +52,7 @@ function passEvent() {
 const profilesStore = useProfilesStore();
 const profileName = ref("");
 
-const templateID = ref<TemplateID | "url">("standard_1_6");
+const templateID = ref<TemplateID | "url">("skyblock");
 const customTemplate = ref<Template | null>(null);
 const templateEditorActive = ref(false);
 const templateIsOk = ref(true);

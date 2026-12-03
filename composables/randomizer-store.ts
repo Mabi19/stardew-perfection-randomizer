@@ -198,6 +198,8 @@ export const useRandomizerStore = defineStore("randomizer", () => {
 
         // check for XP values
         for (const [skill, impliedXP] of Object.entries(goal.xp)) {
+            // Only apply skill-XP leeway for known skill level tracks.
+            if (!(skills as readonly string[]).includes(skill)) continue;
             const level = completion.value[`level:${skill}`] ?? 0;
             // if there is no saved XP prediction, use the current level as a baseline
             let currentXP = predictedSkillXP.value[skill] ?? skillXPValues[level] ?? 0;
@@ -282,6 +284,7 @@ export const useRandomizerStore = defineStore("randomizer", () => {
 
         // add implied XP to the prediction
         for (const [skill, impliedXP] of Object.entries(currentGoal.value.xp)) {
+            if (!(skills as readonly string[]).includes(skill)) continue;
             let currentXP =
                 predictedSkillXP.value[skill] ??
                 skillXPValues[completion.value[`level:${skill}`] ?? 0] ??

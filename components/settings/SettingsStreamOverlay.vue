@@ -9,7 +9,7 @@
 <script setup lang="ts">
 function openOverlay() {
     window.open(
-        new URL("/stardew-perfection-randomizer/stream-overlay/", document.location.origin),
+        new URL("/Hypixel-Skyblock-Randomizer/stream-overlay/", document.location.origin),
         undefined,
         "popup=yes,width=506,height=102",
     );
